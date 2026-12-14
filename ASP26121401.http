@@ -1,1 +1,58 @@
-@ASP26121401_HostAddress = http://localhost:5062
+@ASP26121401_HostAddress = https://localhost:7246
+
+### várt eredmény: 200 time: 7,81 size: 3,4kb
+
+GET {{ASP26121401_HostAddress}}/api/boardgames
+
+### várt eredmény: 200 time: 463,79ms size: 147b
+
+GET {{ASP26121401_HostAddress}}/api/boardgames/5
+
+### várt eredmény: 404 time: 332,22 mssize: 162b
+
+GET {{ASP26121401_HostAddress}}/api/boardgames/30
+
+### várt: 201 time: 646,6ms size: 131b
+
+POST {{ASP26121401_HostAddress}}/api/boardgames
+Content-Type: application/json
+
+{
+  "title": "Catan",
+  "Publisher": "Gélyi János",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "playingTime": 60,
+  "minAge": 10
+}
+
+### várt: 400 time: 76,95ms size: 393b
+
+POST {{ASP26121401_HostAddress}}/api/boardgames
+Content-Type: application/json
+
+{
+  "title": "Catan",
+  "Publisher": "Gélyi János",
+  "minPlayers": 0,
+  "maxPlayers": 4,
+  "playingTime": 400,
+  "minAge": 2
+}
+
+### várt: 204 time: 143,55ms size: 0b
+
+PUT {{ASP26121401_HostAddress}}/api/boardgames/25
+Content-Type: application/json
+
+{
+  "title": "Catan",
+  "Publisher": "Gélyi János",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "playingTime": 55,
+  "minAge": 12,
+  "isAvailable": false
+}
+
+###
