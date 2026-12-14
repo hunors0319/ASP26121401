@@ -24,6 +24,17 @@ public class BoardGamesController : ControllerBase
         return await _context.BoardGames.OrderBy(x => x.Title).ToListAsync();
     }
 
+    // GET: api/boardgames/players/7
+    [HttpGet("players/{count:int}")]
+    public async Task<ActionResult<IEnumerable<BoardGame>>> GetBoardGamesByPlayerAmount(int count)
+    {
+        return await _context.BoardGames
+            .Where(x => x.IsAvailable == true && x.MinPlayers <= count && x.MaxPlayers >= count)
+            .OrderBy(x => x.PlayingTime)
+            .ThenBy(x => x.Title)
+            .ToListAsync();
+    }
+
     // GET: api/BoardGame/5
     [HttpGet("{id:int}")]
     public async Task<ActionResult<BoardGame>> GetBoardGame(int id)

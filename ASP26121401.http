@@ -4,13 +4,25 @@
 
 GET {{ASP26121401_HostAddress}}/api/boardgames
 
+
+
 ### várt eredmény: 200 time: 463,79ms size: 147b
 
-GET {{ASP26121401_HostAddress}}/api/boardgames/5
+GET {{ASP26121401_HostAddress}}/api/boardgames/9
+
+
+
+### várt eredmény: 404 time: 7,73ms size: 0b
+
+GET {{ASP26121401_HostAddress}}/api/boardgames/abc
+
+
 
 ### várt eredmény: 404 time: 332,22 mssize: 162b
 
 GET {{ASP26121401_HostAddress}}/api/boardgames/30
+
+
 
 ### várt: 201 time: 646,6ms size: 131b
 
@@ -26,6 +38,8 @@ Content-Type: application/json
   "minAge": 10
 }
 
+
+
 ### várt: 400 time: 76,95ms size: 393b
 
 POST {{ASP26121401_HostAddress}}/api/boardgames
@@ -39,6 +53,8 @@ Content-Type: application/json
   "playingTime": 400,
   "minAge": 2
 }
+
+
 
 ### várt: 204 time: 143,55ms size: 0b
 
@@ -54,5 +70,57 @@ Content-Type: application/json
   "minAge": 12,
   "isAvailable": false
 }
+
+
+
+### várt: 404 time: 65,56ms size: 162b 
+
+PUT {{ASP26121401_HostAddress}}/api/boardgames/99
+Content-Type: application/json
+
+{
+  "title": "Catan",
+  "Publisher": "Gélyi János",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "playingTime": 55,
+  "minAge": 12,
+  "isAvailable": false
+}
+
+
+
+### várt: 400 time: 191,35ms size: 263b
+
+PUT {{ASP26121401_HostAddress}}/api/boardgames/9
+Content-Type: application/json
+
+{
+  "title": "Mézeskalács-verseny",
+  "Publisher": "Kockavár Kiadó tesztelés szempontjából az kell hogy a kiadó neve több legyen mint 50 karakter, remélem ez több lesz...",
+  "minPlayers": 2,
+  "maxPlayers": 4,
+  "playingTime": 25,
+  "minAge": 8,
+  "isAvailable": false
+}
+
+
+
+### várt: 204 time: 195,39ms size: 0b
+
+DELETE {{ASP26121401_HostAddress}}/api/BoardGames/8
+
+
+
+### várt: 404 time: 263,87ms size: 162b
+
+DELETE {{ASP26121401_HostAddress}}/api/BoardGames/9999
+
+
+
+### szorgalmi várt: 200 time: 458,43ms size: 442b
+
+GET {{ASP26121401_HostAddress}}/api/boardgames/players/7
 
 ###
